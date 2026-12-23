@@ -68,6 +68,7 @@ def get_robot_link(
     wid: str,
     client: Client,
     mate: Optional[Union[MateFeatureData, None]] = None,
+    wtype: str = WorkspaceType.W.value,
 ) -> tuple[Link, np.matrix, Asset]:
     """
     Generate a URDF link from an Onshape part.
@@ -75,9 +76,10 @@ def get_robot_link(
     Args:
         name: The name of the link.
         part: The Onshape part object.
-        wid: The unique identifier of the workspace.
+        wid: The unique identifier of the workspace, version or microversion.
         client: The Onshape client object to use for sending API requests.
         mate: MateFeatureData object to use for generating the transformation matrix.
+        wtype: The type of ID passed as wid (w, v, m).
 
     Returns:
         tuple[Link, np.matrix]: The generated link object
@@ -127,7 +129,7 @@ def get_robot_link(
         wtype = WorkspaceType.W.value
         mvwid = part.rigidAssemblyWorkspaceId
     else:
-        wtype = WorkspaceType.W.value
+        # wtype describes wid: a version ID requested under /w/ is rejected by Onshape
         mvwid = wid
 
     _asset = Asset(
