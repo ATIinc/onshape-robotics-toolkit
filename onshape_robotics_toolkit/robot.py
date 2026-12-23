@@ -966,7 +966,12 @@ def get_robot(
     LOGGER.info(f"Processing root node: {root_node}")
 
     root_link, stl_to_root_tf, root_asset = get_robot_link(
-        name=root_node, part=parts[root_node], wid=assembly.document.wid, client=client, mate=None
+        name=root_node,
+        part=parts[root_node],
+        wid=assembly.document.wid,
+        client=client,
+        mate=None,
+        wtype=assembly.document.wtype,
     )
     robot.add_link(root_link)
     assets_map[root_node] = root_asset
@@ -1007,7 +1012,12 @@ def get_robot(
         )
 
         link, stl_to_link_tf, asset = get_robot_link(
-            child, parts[child], assembly.document.wid, client, topological_mates[mate_key]
+            child,
+            parts[child],
+            assembly.document.wid,
+            client,
+            topological_mates[mate_key],
+            wtype=assembly.document.wtype,
         )
         stl_to_link_tf_map[child] = stl_to_link_tf
         assets_map[child] = asset
